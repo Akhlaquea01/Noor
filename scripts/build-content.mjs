@@ -7,6 +7,11 @@
 //   International English translation: `quran-json` by Risan Bagja Pradana,
 //   CC-BY-SA 4.0 (https://github.com/risan/quran-json). Originally sourced
 //   from The Noble Qur'an Encyclopedia and Tanzil.net.
+// - Urdu translation (Abul A'la Maududi): also from `quran-json`, same
+//   license, sourced from tanzil.net/trans/ur.maududi. Arabic text and
+//   transliteration are NOT re-read from the `ur` edition — they're
+//   language-independent and stay sourced from `en` above, only the
+//   `.translation` field is pulled from `ur`.
 // - Juz boundary metadata: `quran-meta` (MIT), computed from the standard
 //   Hafs riwaya ayah numbering.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
@@ -33,6 +38,7 @@ const hafs = createHafs()
 
 ensureDir(path.join(outDir, 'arabic'))
 ensureDir(path.join(outDir, 'translation-en'))
+ensureDir(path.join(outDir, 'translation-ur'))
 ensureDir(path.join(outDir, 'transliteration'))
 
 const surahMeta = []
@@ -42,21 +48,25 @@ const hasher = createHash('sha256')
 for (const chapter of chaptersIndex) {
   const num = chapter.id
   const full = JSON.parse(readFileSync(path.join(quranJsonDist, `chapters/en/${num}.json`), 'utf-8'))
+  const urFull = JSON.parse(readFileSync(path.join(quranJsonDist, `chapters/ur/${num}.json`), 'utf-8'))
   versesBySurah.set(num, full.verses)
 
   const arabic = full.verses.map((v) => ({ ayah: v.id, text: v.text }))
   const translation = full.verses.map((v) => ({ ayah: v.id, translation: v.translation }))
+  const translationUr = urFull.verses.map((v) => ({ ayah: v.id, translation: v.translation }))
   const transliteration = full.verses.map((v) => ({ ayah: v.id, transliteration: v.transliteration }))
 
   const arabicJson = JSON.stringify(arabic)
   const translationJson = JSON.stringify(translation)
+  const translationUrJson = JSON.stringify(translationUr)
   const transliterationJson = JSON.stringify(transliteration)
 
   writeFileSync(path.join(outDir, 'arabic', `${pad3(num)}.json`), arabicJson)
   writeFileSync(path.join(outDir, 'translation-en', `${pad3(num)}.json`), translationJson)
+  writeFileSync(path.join(outDir, 'translation-ur', `${pad3(num)}.json`), translationUrJson)
   writeFileSync(path.join(outDir, 'transliteration', `${pad3(num)}.json`), transliterationJson)
 
-  hasher.update(arabicJson).update(translationJson).update(transliterationJson)
+  hasher.update(arabicJson).update(translationJson).update(translationUrJson).update(transliterationJson)
 
   surahMeta.push({
     number: num,

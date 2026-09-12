@@ -17,6 +17,8 @@ import { PrayerTimesPage } from '../features/prayer-times/PrayerTimesPage'
 import { QiblaPage } from '../features/qibla/QiblaPage'
 import { TasbihPage } from '../features/tasbih/TasbihPage'
 import { HijriCalendarPage } from '../features/hijri-calendar/HijriCalendarPage'
+import { RamadanPage } from '../features/ramadan/RamadanPage'
+import { ZakatPage } from '../features/zakat/ZakatPage'
 import { BlogsListPage } from '../features/articles/BlogsListPage'
 import { BlogArticlePage } from '../features/articles/BlogArticlePage'
 import { StoriesListPage } from '../features/articles/StoriesListPage'
@@ -51,6 +53,8 @@ export const router = createHashRouter([
       { path: '/qibla', element: <QiblaPage /> },
       { path: '/tasbih', element: <TasbihPage /> },
       { path: '/calendar', element: <HijriCalendarPage /> },
+      { path: '/ramadan', element: <RamadanPage /> },
+      { path: '/zakat', element: <ZakatPage /> },
       { path: '/blogs', element: <BlogsListPage /> },
       { path: '/blogs/:articleId', element: <BlogArticlePage /> },
       { path: '/stories', element: <StoriesListPage /> },

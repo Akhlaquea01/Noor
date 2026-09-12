@@ -1,0 +1,90 @@
+.ramadan-page {
+  padding: var(--space-5);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.ramadan-page h1 {
+  margin: 0 0 var(--space-4);
+}
+
+.ramadan-page__countdown {
+  margin-bottom: var(--space-4);
+}
+
+.ramadan-page__panel-label {
+  color: var(--color-text-muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ramadan-page__countdown-label {
+  display: block;
+  margin-top: var(--space-3);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.ramadan-page__countdown-times {
+  margin: var(--space-2) 0 0;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
+
+.ramadan-page__streak-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.85rem;
+  margin-bottom: var(--space-4);
+}
+
+.ramadan-page__streak-icon {
+  color: var(--color-gold);
+}
+
+.ramadan-page__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-1);
+  text-align: center;
+}
+
+.ramadan-page__cell {
+  position: relative;
+  width: 100%;
+  padding: var(--space-3) 0;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  font: inherit;
+  background: none;
+  border: 1px solid transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: center;
+}
+
+.ramadan-page__cell--today {
+  background: linear-gradient(90deg, var(--grad-teal), var(--grad-teal-light));
+  color: #fff;
+  font-weight: 700;
+}
+
+.ramadan-page__cell--selected {
+  border-color: var(--color-primary);
+}
+
+.ramadan-page__cell-dot {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+}

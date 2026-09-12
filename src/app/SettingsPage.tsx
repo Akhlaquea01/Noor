@@ -19,6 +19,11 @@ const CALCULATION_METHODS = [
   { value: 'NorthAmerica', label: 'ISNA, North America' },
 ]
 
+const TRANSLATIONS = [
+  { value: 'en-sahih', label: 'English (Saheeh International)' },
+  { value: 'ur-maududi', label: 'Urdu (Maududi)' },
+]
+
 const SETTINGS_LINKS = [
   { to: '/settings/notifications', label: 'Notifications & Reminders', Icon: Bell },
   { to: '/settings/storage', label: 'Storage Manager', Icon: HardDrive },
@@ -152,6 +157,19 @@ export function SettingsPage() {
       <GlassCard as="section" className="settings-page__section">
         <h2>Quran Reading</h2>
         <label className="settings-page__field">
+          <span>Translation</span>
+          <select
+            value={preferences.translationId}
+            onChange={(e) => void update({ translationId: e.target.value as typeof preferences.translationId })}
+          >
+            {TRANSLATIONS.map((t) => (
+              <option key={t.value} value={t.value}>
+                {t.label}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="settings-page__field">
           <span>Daily goal</span>
           <div className="settings-page__field-row">
             <input
@@ -208,7 +226,8 @@ export function SettingsPage() {
           <a href="https://github.com/risan/quran-json" target="_blank" rel="noreferrer">
             quran-json
           </a>{' '}
-          (CC BY-SA 4.0), originally sourced from The Noble Qur'an Encyclopedia and Tanzil.net. Juz boundaries via{' '}
+          (CC BY-SA 4.0), originally sourced from The Noble Qur'an Encyclopedia and Tanzil.net. Urdu translation by
+          Abul A'la Maududi, also via quran-json (CC BY-SA 4.0), sourced from tanzil.net. Juz boundaries via{' '}
           <a href="https://github.com/quran-center/quran-meta" target="_blank" rel="noreferrer">
             quran-meta
           </a>{' '}

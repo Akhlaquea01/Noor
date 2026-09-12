@@ -42,6 +42,41 @@
   flex-direction: column;
 }
 
+/* This link now carries the tap/hover/focus affordance that used to belong
+   to the whole card (before the card itself had to stop being a Link to
+   make room for the ShareButton sibling below) — so it needs its own
+   hover/active/focus treatment, not just a style reset. */
+.home-page__prayer-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  margin: calc(var(--space-2) * -1);
+  padding: var(--space-2);
+}
+
+.home-page__prayer-link:active {
+  transform: scale(0.99);
+}
+
+.home-page__prayer-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .home-page__prayer-link:hover {
+    filter: brightness(1.06);
+  }
+}
+
+.home-page__prayer-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
 .home-page__panel-label {
   color: var(--color-text-muted);
   font-size: 0.68rem;

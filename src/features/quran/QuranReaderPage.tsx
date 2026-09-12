@@ -8,12 +8,14 @@ import { QuranAudioPlayer } from './QuranAudioPlayer'
 import { getQuranMeta, getSurahVerses } from './api/quranContent'
 import { recordReadingProgress } from './lib/quranProgress'
 import { quranProgressRepo } from '../../shared/db/repositories'
+import { usePreferencesStore } from '../../shared/state/preferencesStore'
 import type { QuranMeta, CombinedVerse, SurahMeta } from './types'
 import './QuranReaderPage.css'
 
 export function QuranReaderPage() {
   const { surahId } = useParams()
   const surahNumber = Number(surahId)
+  const translationId = usePreferencesStore((s) => s.preferences.translationId)
 
   const [meta, setMeta] = useState<QuranMeta | null>(null)
   const [verses, setVerses] = useState<CombinedVerse[] | null>(null)
@@ -33,7 +35,7 @@ export function QuranReaderPage() {
 
     let cancelled = false
 
-    void Promise.all([getQuranMeta(), getSurahVerses(surahNumber), quranProgressRepo.get()]).then(
+    void Promise.all([getQuranMeta(), getSurahVerses(surahNumber, translationId), quranProgressRepo.get()]).then(
       ([m, v, progress]) => {
         if (cancelled) return
         setMeta(m)
@@ -47,7 +49,7 @@ export function QuranReaderPage() {
     return () => {
       cancelled = true
     }
-  }, [surahNumber])
+  }, [surahNumber, translationId])
 
   useEffect(() => {
     if (!verses) return

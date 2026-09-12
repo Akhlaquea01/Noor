@@ -38,6 +38,10 @@ export interface UserPreferences {
   // a user might not expect), this only plays for a notification category
   // the user has already explicitly enabled.
   notificationSound: boolean
+  // Inlined literal union (not imported from features/quran/types) to match
+  // this file's existing convention of not depending on feature code — see
+  // madhab/calculationMethod above.
+  translationId: 'en-sahih' | 'ur-maududi'
 }
 
 export const DEFAULT_USER_PREFERENCES: UserPreferences = {
@@ -54,6 +58,7 @@ export const DEFAULT_USER_PREFERENCES: UserPreferences = {
   distanceUnit: 'km',
   autoplayAudio: false,
   notificationSound: true,
+  translationId: 'en-sahih',
 }
 
 export interface QuranProgressRecord {
@@ -151,6 +156,57 @@ export const DEFAULT_PRAYER_STREAK: PrayerStreakRecord = {
   currentStreakCount: 0,
   longestStreak: 0,
   streakLastDate: null,
+}
+
+// A record existing at all means the day's fast was confirmed — same
+// presence-means-done convention as PrayerLogRecord above, and for the same
+// reason (un-marking deletes the record rather than storing false).
+export interface FastingLogRecord extends SyncMeta {
+  dateKey: string
+  fastedAt: number
+}
+
+export interface FastingStreakRecord {
+  currentStreakCount: number
+  longestStreak: number
+  streakLastDate: string | null
+}
+
+export const DEFAULT_FASTING_STREAK: FastingStreakRecord = {
+  currentStreakCount: 0,
+  longestStreak: 0,
+  streakLastDate: null,
+}
+
+// Not a SyncMeta record — a single per-device snapshot of the calculator's
+// last-entered values, not a syncable user-content item. gold/silverPriceUSD
+// are a single editable value each: a live fetch fills them in, and the
+// user can freely overwrite either by hand afterward — there's no separate
+// "manual override" field, since a plain editable number already covers
+// both origins. priceFetchedAt only tracks the last successful live fetch,
+// for the "as of <time>" label; it's not invalidated by a hand-edit.
+export interface ZakatInputs {
+  cashOnHand: number
+  goldGrams: number
+  silverGrams: number
+  businessAssets: number
+  debts: number
+  nisabBasis: 'gold' | 'silver'
+  goldPriceUSD: number | null
+  silverPriceUSD: number | null
+  priceFetchedAt: number | null
+}
+
+export const DEFAULT_ZAKAT_INPUTS: ZakatInputs = {
+  cashOnHand: 0,
+  goldGrams: 0,
+  silverGrams: 0,
+  businessAssets: 0,
+  debts: 0,
+  nisabBasis: 'silver',
+  goldPriceUSD: null,
+  silverPriceUSD: null,
+  priceFetchedAt: null,
 }
 
 export type DownloadContentType = 'quran-audio' | 'dhikr-audio'

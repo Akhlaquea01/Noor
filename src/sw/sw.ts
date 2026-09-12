@@ -31,6 +31,19 @@ registerRoute(
   })
 )
 
+// Tier 3: the Urdu Quran translation — same-origin, but deliberately left
+// out of the Tier 1 precache manifest (see globIgnores in vite.config.ts)
+// since most installs never switch translations. Fetched once on first use
+// (when the reader requests translation-ur/*.json for the user's chosen
+// translation) and cache-first afterward, including offline.
+registerRoute(
+  ({ url }) => url.pathname.includes('/data/quran/translation-ur/'),
+  new CacheFirst({
+    cacheName: 'noor-translation-ur-cache',
+    plugins: [new CacheableResponsePlugin({ statuses: [0, 200] })],
+  })
+)
+
 // Update flow: the app shows an "update available" prompt (built in M10) that
 // posts SKIP_WAITING to move a waiting worker into activation immediately.
 self.addEventListener('message', (event) => {

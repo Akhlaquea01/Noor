@@ -8,6 +8,8 @@ type SingletonStoreName =
   | 'qiblaCache'
   | 'appMeta'
   | 'prayerStreak'
+  | 'fastingStreak'
+  | 'zakatInputs'
 
 // Factory for the stores that only ever hold one record (settings,
 // current progress snapshot, etc). All feature code goes through repos like

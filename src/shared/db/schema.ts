@@ -16,10 +16,13 @@ import type {
   PilgrimageProgressRecord,
   PrayerLogRecord,
   PrayerStreakRecord,
+  FastingLogRecord,
+  FastingStreakRecord,
+  ZakatInputs,
 } from './types'
 
 const DB_NAME = 'noor-db'
-const DB_VERSION = 3
+const DB_VERSION = 4
 
 // Singleton stores use this fixed out-of-line key — there's only ever one
 // record (preferences, current progress, etc.), keyed uniformly so the
@@ -51,6 +54,9 @@ interface NoorDB extends DBSchema {
   pilgrimageProgress: { key: string; value: PilgrimageProgressRecord; indexes: { bySection: string } }
   prayerLog: { key: string; value: PrayerLogRecord; indexes: { byDate: string } }
   prayerStreak: { key: string; value: PrayerStreakRecord }
+  fastingLog: { key: string; value: FastingLogRecord; indexes: { byDate: string } }
+  fastingStreak: { key: string; value: FastingStreakRecord }
+  zakatInputs: { key: string; value: ZakatInputs }
 }
 
 let dbPromise: Promise<IDBPDatabase<NoorDB>> | null = null
@@ -119,6 +125,16 @@ export function getDB(): Promise<IDBPDatabase<NoorDB>> {
         }
         if (!db.objectStoreNames.contains('prayerStreak')) {
           db.createObjectStore('prayerStreak')
+        }
+        if (!db.objectStoreNames.contains('fastingLog')) {
+          const store = db.createObjectStore('fastingLog')
+          store.createIndex('byDate', 'dateKey')
+        }
+        if (!db.objectStoreNames.contains('fastingStreak')) {
+          db.createObjectStore('fastingStreak')
+        }
+        if (!db.objectStoreNames.contains('zakatInputs')) {
+          db.createObjectStore('zakatInputs')
         }
       },
     })

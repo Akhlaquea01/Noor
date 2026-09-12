@@ -1,0 +1,81 @@
+.fasting-day-checklist {
+  margin-top: var(--space-5);
+}
+
+.fasting-day-checklist__header {
+  margin-bottom: var(--space-4);
+}
+
+.fasting-day-checklist__header h2 {
+  margin: 0;
+  font-size: 1.02rem;
+}
+
+.fasting-day-checklist__note {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.fasting-day-checklist__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-surface);
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  min-height: 48px;
+}
+
+.fasting-day-checklist__row--fasted {
+  border-color: rgba(184, 230, 138, 0.4);
+  background: rgba(184, 230, 138, 0.08);
+}
+
+.fasting-day-checklist__status-icon {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: var(--glass-surface-strong);
+  color: var(--color-text-muted);
+}
+
+.fasting-day-checklist__row--fasted .fasting-day-checklist__status-icon {
+  background: rgba(184, 230, 138, 0.18);
+  color: var(--color-primary);
+}
+
+.fasting-day-checklist__row-label {
+  flex: 1;
+}
+
+.fasting-day-checklist__row-label strong {
+  display: block;
+  font-size: 0.9rem;
+}
+
+.fasting-day-checklist__row-label small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  margin-top: 1px;
+}
+
+.fasting-day-checklist__row-status {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+
+.fasting-day-checklist__row--fasted .fasting-day-checklist__row-status {
+  color: var(--color-primary);
+}

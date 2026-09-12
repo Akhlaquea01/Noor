@@ -1,3 +1,5 @@
+export type TranslationId = 'en-sahih' | 'ur-maududi'
+
 export interface SurahMeta {
   number: number
   nameArabic: string

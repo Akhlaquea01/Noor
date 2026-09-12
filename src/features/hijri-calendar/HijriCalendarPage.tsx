@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import umalqura from '@umalqura/core'
 import { GlassCard } from '../../shared/ui/GlassCard'
+import { ShareButton } from '../../shared/ui/ShareButton'
 import { PrayerDayChecklist } from '../prayer-tracker/PrayerDayChecklist'
 import { prayerLogRepo } from '../../shared/db/repositories'
 import { localDateKey } from '../../shared/lib/dateKey'
@@ -38,6 +39,7 @@ export function HijriCalendarPage() {
   }, [loadCompletion])
 
   const todayHijri = umalqura(today)
+  const hijriDateLabel = `${todayHijri.hd} ${umalqura.$.format(today, 'MMMM')} ${todayHijri.hy} AH`
   const monthLabel = umalqura.$.format(cursor, 'MMMM yyyy')
   const monthArray = umalqura.$.getMonthArray(cursor)
 
@@ -50,10 +52,15 @@ export function HijriCalendarPage() {
       <h1>Islamic Calendar</h1>
 
       <GlassCard glow="gold" className="hijri-calendar-page__today">
-        <span className="hijri-calendar-page__today-hijri">
-          {todayHijri.hd} {umalqura.$.format(today, 'MMMM')} {todayHijri.hy} AH
-        </span>
+        <span className="hijri-calendar-page__today-hijri">{hijriDateLabel}</span>
         <span className="hijri-calendar-page__today-gregorian">{gregorianFormatter.format(today)}</span>
+        <ShareButton
+          title="Noor"
+          text={`Today is ${hijriDateLabel} (${gregorianFormatter.format(today)}) — Noor`}
+          url={`${location.origin}${location.pathname}#/calendar`}
+          label="Share"
+          iconOnly
+        />
       </GlassCard>
 
       <div className="hijri-calendar-page__nav">

@@ -55,7 +55,12 @@ export default defineConfig({
       },
       injectManifest: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}', 'data/**/*.json'],
-        globIgnores: ['**/*-ext-*', '**/*.woff'],
+        // translation-ur is excluded from the install-time precache (unlike
+        // every other data/**/*.json file) — it's only fetched, and then
+        // runtime-cached, the first time a user actually picks Urdu in
+        // Settings (see the noor-translation-ur-cache route in sw.ts). Most
+        // users never touch it, so it shouldn't grow the default install.
+        globIgnores: ['**/*-ext-*', '**/*.woff', 'data/quran/translation-ur/**'],
       },
       devOptions: {
         enabled: true,

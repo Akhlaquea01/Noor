@@ -18,6 +18,8 @@ import {
   ListOrdered,
   ScrollText,
   Mountain,
+  Moon,
+  Calculator,
 } from 'lucide-react'
 import { GlassCard } from '../../shared/ui/GlassCard'
 import { ShareButton } from '../../shared/ui/ShareButton'
@@ -33,6 +35,7 @@ import { findCurrentJuz, toGlobalAyahId } from '../quran/lib/quranProgress'
 import { useNextPrayer, formatCountdown } from '../prayer-times/hooks/useNextPrayer'
 import { formatPrayerTime } from '../prayer-times/lib/formatPrayerTime'
 import { PRAYER_LABELS } from '../prayer-times/lib/calculatePrayerTimes'
+import { getRamadanRange } from '../ramadan/lib/ramadanRange'
 import type { QuranMeta } from '../quran/types'
 import type { PrayerName } from '../prayer-times/lib/calculatePrayerTimes'
 import type { Dua } from '../duas/types'
@@ -76,7 +79,18 @@ const QUICK_ACTIONS = [
   { to: '/blogs', label: 'Blogs & Stories', detail: 'Read & learn', Icon: Newspaper },
   { to: '/downloads', label: 'Offline Library', detail: 'Downloads', Icon: Download },
   { to: '/bookmarks', label: 'Bookmarks', detail: 'Saved for later', Icon: Bookmark },
+  { to: '/zakat', label: 'Zakat Calculator', detail: 'Estimate what you owe', Icon: Calculator },
 ]
+
+const RAMADAN_ACTION = { to: '/ramadan', label: 'Ramadan', detail: 'Sehri, Iftar & fasting log', Icon: Moon }
+const RAMADAN_LEAD_DAYS = 14
+
+function isRamadanImminentOrCurrent(referenceDate: Date): boolean {
+  const range = getRamadanRange(referenceDate)
+  const leadStart = new Date(range.start)
+  leadStart.setDate(leadStart.getDate() - RAMADAN_LEAD_DAYS)
+  return referenceDate >= leadStart && referenceDate <= range.end
+}
 
 const dateLabelFormatter = new Intl.DateTimeFormat('en', { weekday: 'long', day: 'numeric', month: 'long' })
 
@@ -126,6 +140,12 @@ export function HomePage() {
     juzLabel = `Juz ${findCurrentJuz(meta, globalId)} · ${percent}%`
   }
 
+  // Only shown ~2 weeks before Ramadan through its end — it would otherwise
+  // sit unused in Quick Access for the other ~11 months of the year.
+  const quickActions = isRamadanImminentOrCurrent(today)
+    ? [...QUICK_ACTIONS.slice(0, 10), RAMADAN_ACTION, ...QUICK_ACTIONS.slice(10)]
+    : QUICK_ACTIONS
+
   return (
     <section className="home-page">
       <header className="home-page__greeting">
@@ -135,24 +155,37 @@ export function HomePage() {
       </header>
 
       <div className="home-page__hero-grid">
-        <GlassCard as={Link} to="/prayer-times" viewTransition interactive hero className="home-page__prayer-card">
-          <div className="home-page__panel-label">
-            <span>Up next</span>
-          </div>
-          {nextPrayer && now ? (
-            <>
-              <div className="home-page__prayer-main">
-                <strong>{PRAYER_LABELS[nextPrayer.name]}</strong>
-                <span className="home-page__prayer-time">{formatPrayerTime(nextPrayer.time, utcOffsetHours)}</span>
-              </div>
+        <GlassCard hero className="home-page__prayer-card">
+          <Link to="/prayer-times" viewTransition className="home-page__prayer-link">
+            <div className="home-page__panel-label">
+              <span>Up next</span>
+            </div>
+            {nextPrayer && now ? (
+              <>
+                <div className="home-page__prayer-main">
+                  <strong>{PRAYER_LABELS[nextPrayer.name]}</strong>
+                  <span className="home-page__prayer-time">{formatPrayerTime(nextPrayer.time, utcOffsetHours)}</span>
+                </div>
+                <p className="home-page__prayer-countdown">
+                  Prayer begins in <strong>{formatCountdown(nextPrayer.time, now)}</strong>
+                </p>
+              </>
+            ) : (
               <p className="home-page__prayer-countdown">
-                Prayer begins in <strong>{formatCountdown(nextPrayer.time, now)}</strong>
+                {prayerLoading ? 'Getting location…' : (prayerError ?? 'Set your location to see prayer times')}
               </p>
-            </>
-          ) : (
-            <p className="home-page__prayer-countdown">
-              {prayerLoading ? 'Getting location…' : (prayerError ?? 'Set your location to see prayer times')}
-            </p>
+            )}
+          </Link>
+          {nextPrayer && now && (
+            <div className="home-page__prayer-footer">
+              <ShareButton
+                title="Noor"
+                text={`${PRAYER_LABELS[nextPrayer.name]} at ${formatPrayerTime(nextPrayer.time, utcOffsetHours)} — Noor`}
+                url={`${location.origin}${location.pathname}#/prayer-times`}
+                label="Share"
+                iconOnly
+              />
+            </div>
           )}
         </GlassCard>
 
@@ -268,7 +301,7 @@ export function HomePage() {
       <section className="home-page__section">
         <p className="home-page__eyebrow">Explore</p>
         <nav className="home-page__quick-actions" aria-label="Quick access">
-          {QUICK_ACTIONS.map(({ to, label, detail, Icon }) => (
+          {quickActions.map(({ to, label, detail, Icon }) => (
             <GlassCard key={to} as={Link} to={to} viewTransition interactive className="home-page__quick-action">
               <span className="home-page__quick-icon">
                 <Icon size={18} aria-hidden="true" />

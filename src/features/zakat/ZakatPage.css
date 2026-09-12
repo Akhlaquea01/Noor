@@ -1,0 +1,120 @@
+.zakat-page {
+  padding: var(--space-5);
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.zakat-page h1 {
+  margin: 0;
+}
+
+.zakat-page__disclaimer {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.6;
+}
+
+.zakat-page__section h2 {
+  margin: 0 0 var(--space-4);
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.zakat-page__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.zakat-page__field:last-child {
+  margin-bottom: 0;
+}
+
+.zakat-page__field select,
+.zakat-page__field input[type='number'] {
+  font: inherit;
+  font-weight: 400;
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-surface-strong);
+  color: var(--color-text);
+  min-height: 44px;
+}
+
+.zakat-page__fetch-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-surface);
+  color: var(--color-text);
+  font-weight: 600;
+  margin-bottom: var(--space-3);
+  cursor: pointer;
+  min-height: 48px;
+}
+
+.zakat-page__fetch-icon--spinning {
+  animation: zakat-page-spin 1s linear infinite;
+}
+
+@keyframes zakat-page-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.zakat-page__fetch-error {
+  margin: 0 0 var(--space-3);
+  font-size: 0.8rem;
+  color: #e57373;
+}
+
+.zakat-page__price-meta {
+  margin: 0 0 var(--space-3);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.zakat-page__result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.zakat-page__result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.zakat-page__result-row--due {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--glass-border);
+  font-size: 1.05rem;
+}
+
+.zakat-page__result-row--due strong {
+  color: var(--color-gold);
+}
+
+.zakat-page__result-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+}
