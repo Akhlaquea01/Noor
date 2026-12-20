@@ -143,6 +143,7 @@ for (const dua of duasSource.duas) {
       translation: range.map((v) => v.translation).join(' '),
       transliteration: range.map((v) => v.transliteration).join(' '),
       translationLang: 'en',
+      note: dua.note ?? null,
     }
   }
   duasByCategory.get(dua.categoryId).push(resolved)
