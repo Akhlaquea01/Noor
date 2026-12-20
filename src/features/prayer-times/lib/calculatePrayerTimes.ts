@@ -55,6 +55,50 @@ export function getNextPrayer(times: DailyPrayerTimes, now: Date): { name: Praye
   return null
 }
 
+// Each prayer's time ends (and becomes qaza) when the next window opens —
+// except Fajr, which ends at sunrise, not Dhuhr.
+export function getPrayerEndTime(times: DailyPrayerTimes, name: PrayerName, nextDayFajr: Date): Date {
+  switch (name) {
+    case 'fajr':
+      return times.sunrise
+    case 'dhuhr':
+      return times.asr
+    case 'asr':
+      return times.maghrib
+    case 'maghrib':
+      return times.isha
+    case 'isha':
+      return nextDayFajr
+  }
+}
+
+// The prayer whose time is running now, or null between sunrise and Dhuhr.
+// Before today's Fajr, it's the previous night's Isha, ending at today's Fajr.
+export function getCurrentPrayer(
+  times: DailyPrayerTimes,
+  nextDayFajr: Date,
+  now: Date
+): { name: PrayerName; endsAt: Date } | null {
+  if (now < times.fajr) return { name: 'isha', endsAt: times.fajr }
+  for (const name of PRAYER_ORDER) {
+    const endsAt = getPrayerEndTime(times, name, nextDayFajr)
+    if (now >= times[name] && now < endsAt) return { name, endsAt }
+  }
+  return null
+}
+
+export interface QazaRakat {
+  fard: number
+  // Hanafi: Witr is wajib and must be made up too.
+  witr?: number
+}
+
+// Only obligatory prayers are made up as qaza; Sunnah/Nafl are not.
+export function getQazaRakat(name: PrayerName, madhab: 'shafi' | 'hanafi'): QazaRakat {
+  const fard: Record<PrayerName, number> = { fajr: 2, dhuhr: 4, asr: 4, maghrib: 3, isha: 4 }
+  return name === 'isha' && madhab === 'hanafi' ? { fard: fard.isha, witr: 3 } : { fard: fard[name] }
+}
+
 export const PRAYER_LABELS: Record<PrayerName, string> = {
   fajr: 'Fajr',
   dhuhr: 'Dhuhr',

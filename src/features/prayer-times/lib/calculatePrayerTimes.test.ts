@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { calculatePrayerTimes } from './calculatePrayerTimes'
+import { calculatePrayerTimes, getCurrentPrayer, getPrayerEndTime, getQazaRakat } from './calculatePrayerTimes'
 
 function isValidDate(d: Date): boolean {
   return d instanceof Date && !Number.isNaN(d.getTime())
@@ -35,5 +35,45 @@ describe('calculatePrayerTimes', () => {
   it('falls back to Muslim World League for an unrecognized calculation method rather than throwing', () => {
     const times = calculatePrayerTimes({ lat: 51.5074, lng: -0.1278 }, new Date('2026-03-10T12:00:00Z'), 'NotARealMethod', 'shafi')
     expect(isValidDate(times.dhuhr)).toBe(true)
+  })
+})
+
+describe('getPrayerEndTime / getCurrentPrayer', () => {
+  const at = (h: number, m = 0) => new Date(2026, 0, 15, h, m)
+  const times = { fajr: at(5), sunrise: at(6, 30), dhuhr: at(12, 30), asr: at(16), maghrib: at(18, 30), isha: at(20) }
+  const nextDayFajr = new Date(2026, 0, 16, 5, 0)
+
+  it('ends Fajr at sunrise and Isha at next-day Fajr', () => {
+    expect(getPrayerEndTime(times, 'fajr', nextDayFajr)).toBe(times.sunrise)
+    expect(getPrayerEndTime(times, 'dhuhr', nextDayFajr)).toBe(times.asr)
+    expect(getPrayerEndTime(times, 'asr', nextDayFajr)).toBe(times.maghrib)
+    expect(getPrayerEndTime(times, 'maghrib', nextDayFajr)).toBe(times.isha)
+    expect(getPrayerEndTime(times, 'isha', nextDayFajr)).toBe(nextDayFajr)
+  })
+
+  it('returns the running prayer with its end time', () => {
+    expect(getCurrentPrayer(times, nextDayFajr, at(14))).toEqual({ name: 'dhuhr', endsAt: times.asr })
+    expect(getCurrentPrayer(times, nextDayFajr, at(22))).toEqual({ name: 'isha', endsAt: nextDayFajr })
+  })
+
+  it("treats the hours before today's Fajr as the previous night's Isha", () => {
+    expect(getCurrentPrayer(times, nextDayFajr, at(3))).toEqual({ name: 'isha', endsAt: times.fajr })
+  })
+
+  it('returns null between sunrise and Dhuhr', () => {
+    expect(getCurrentPrayer(times, nextDayFajr, at(9))).toBeNull()
+  })
+})
+
+describe('getQazaRakat', () => {
+  it('returns fard counts only', () => {
+    expect(getQazaRakat('fajr', 'shafi')).toEqual({ fard: 2 })
+    expect(getQazaRakat('dhuhr', 'hanafi')).toEqual({ fard: 4 })
+    expect(getQazaRakat('maghrib', 'shafi')).toEqual({ fard: 3 })
+    expect(getQazaRakat('isha', 'shafi')).toEqual({ fard: 4 })
+  })
+
+  it('adds Witr to Isha for Hanafi', () => {
+    expect(getQazaRakat('isha', 'hanafi')).toEqual({ fard: 4, witr: 3 })
   })
 })

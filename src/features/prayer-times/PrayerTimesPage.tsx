@@ -3,8 +3,8 @@ import { MapPin, Settings as SettingsIcon } from 'lucide-react'
 import { GlassCard } from '../../shared/ui/GlassCard'
 import { useNextPrayer, formatCountdown } from './hooks/useNextPrayer'
 import { formatPrayerTime } from './lib/formatPrayerTime'
-import { PRAYER_LABELS } from './lib/calculatePrayerTimes'
-import type { PrayerName } from './lib/calculatePrayerTimes'
+import { PRAYER_LABELS, getPrayerEndTime, getQazaRakat } from './lib/calculatePrayerTimes'
+import type { PrayerName, QazaRakat } from './lib/calculatePrayerTimes'
 import './PrayerTimesPage.css'
 
 const LOCATION_LABELS: Record<string, string> = {
@@ -13,8 +13,12 @@ const LOCATION_LABELS: Record<string, string> = {
   cached: 'Last known location (offline)',
 }
 
+function formatQazaRakat({ fard, witr }: QazaRakat): string {
+  return witr ? `${fard} Fard + ${witr} Witr` : `${fard} Fard`
+}
+
 export function PrayerTimesPage() {
-  const { todayTimes, nextPrayer, locationSource, loading, error, now, utcOffsetHours } = useNextPrayer()
+  const { todayTimes, nextDayFajr, nextPrayer, currentPrayer, madhab, locationSource, loading, error, now, utcOffsetHours } = useNextPrayer()
 
   return (
     <section className="prayer-times-page">
@@ -48,21 +52,38 @@ export function PrayerTimesPage() {
           <span className="prayer-times-page__next-label">Next: {PRAYER_LABELS[nextPrayer.name]}</span>
           <span className="prayer-times-page__next-time">{formatPrayerTime(nextPrayer.time, utcOffsetHours)}</span>
           <span className="prayer-times-page__next-countdown">in {formatCountdown(nextPrayer.time, now)}</span>
+          {currentPrayer && (
+            <span className="prayer-times-page__qaza-countdown">
+              {PRAYER_LABELS[currentPrayer.name]} becomes qaza in {formatCountdown(currentPrayer.endsAt, now)}
+            </span>
+          )}
         </GlassCard>
       )}
 
-      {todayTimes && (
-        <div className="prayer-times-page__list">
-          {(Object.keys(PRAYER_LABELS) as PrayerName[]).map((name) => (
-            <GlassCard
-              key={name}
-              className={`prayer-times-page__row${nextPrayer?.name === name ? ' prayer-times-page__row--active' : ''}`}
-            >
-              <span>{PRAYER_LABELS[name]}</span>
-              <span>{formatPrayerTime(todayTimes[name], utcOffsetHours)}</span>
-            </GlassCard>
-          ))}
-        </div>
+      {todayTimes && nextDayFajr && (
+        <>
+          <div className="prayer-times-page__list">
+            {(Object.keys(PRAYER_LABELS) as PrayerName[]).map((name) => (
+              <GlassCard
+                key={name}
+                className={`prayer-times-page__row${nextPrayer?.name === name ? ' prayer-times-page__row--active' : ''}`}
+              >
+                <div className="prayer-times-page__row-main">
+                  <span>{PRAYER_LABELS[name]}</span>
+                  <span>{formatPrayerTime(todayTimes[name], utcOffsetHours)}</span>
+                </div>
+                <div className="prayer-times-page__row-meta">
+                  <span>Qaza after {formatPrayerTime(getPrayerEndTime(todayTimes, name, nextDayFajr), utcOffsetHours)}</span>
+                  <span>Qaza: {formatQazaRakat(getQazaRakat(name, madhab))}</span>
+                </div>
+              </GlassCard>
+            ))}
+          </div>
+          <p className="prayer-times-page__qaza-note">
+            Only the obligatory rak&apos;ahs are made up as qaza; Sunnah and Nafl are not.{' '}
+            <Link to="/rakat-guide">Full rak&apos;ah guide</Link>
+          </p>
+        </>
       )}
     </section>
   )

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from '../../../shared/hooks/useLocation'
 import { usePreferencesStore } from '../../../shared/state/preferencesStore'
-import { calculatePrayerTimes, getNextPrayer } from '../lib/calculatePrayerTimes'
+import { calculatePrayerTimes, getCurrentPrayer, getNextPrayer } from '../lib/calculatePrayerTimes'
 import type { DailyPrayerTimes, PrayerName } from '../lib/calculatePrayerTimes'
 
 function addDays(date: Date, days: number): Date {
@@ -35,18 +35,16 @@ export function useNextPrayer() {
   }, [])
 
   if (!location) {
-    return { todayTimes: null, nextPrayer: null, locationSource: source, loading: locationLoading, error, utcOffsetHours }
+    return { todayTimes: null, nextDayFajr: null, nextPrayer: null, currentPrayer: null, madhab, locationSource: source, loading: locationLoading, error, utcOffsetHours }
   }
 
   const calcDate = resolveCalculationDate(now, utcOffsetHours)
   const todayTimes = calculatePrayerTimes(location, calcDate, calculationMethod, madhab)
-  let nextPrayer: { name: PrayerName; time: Date } | null = getNextPrayer(todayTimes, now)
-  if (!nextPrayer) {
-    const tomorrowTimes = calculatePrayerTimes(location, addDays(calcDate, 1), calculationMethod, madhab)
-    nextPrayer = { name: 'fajr', time: tomorrowTimes.fajr }
-  }
+  const nextDayFajr = calculatePrayerTimes(location, addDays(calcDate, 1), calculationMethod, madhab).fajr
+  const nextPrayer: { name: PrayerName; time: Date } = getNextPrayer(todayTimes, now) ?? { name: 'fajr', time: nextDayFajr }
+  const currentPrayer = getCurrentPrayer(todayTimes, nextDayFajr, now)
 
-  return { todayTimes, nextPrayer, locationSource: source, loading: locationLoading, error, now, utcOffsetHours }
+  return { todayTimes, nextDayFajr, nextPrayer, currentPrayer, madhab, locationSource: source, loading: locationLoading, error, now, utcOffsetHours }
 }
 
 export function formatCountdown(target: Date, now: Date): string {
