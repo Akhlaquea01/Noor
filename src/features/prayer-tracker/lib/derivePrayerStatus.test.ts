@@ -21,7 +21,7 @@ describe('derivePrayerStatus', () => {
     const status = derivePrayerStatus({
       prayerName: 'dhuhr',
       prayerTimes: TIMES,
-      nextPrayerTime: TIMES.asr,
+      endTime: TIMES.asr,
       isPrayed: false,
       now: hm(10),
     })
@@ -32,7 +32,7 @@ describe('derivePrayerStatus', () => {
     const status = derivePrayerStatus({
       prayerName: 'dhuhr',
       prayerTimes: TIMES,
-      nextPrayerTime: TIMES.asr,
+      endTime: TIMES.asr,
       isPrayed: false,
       now: hm(14),
     })
@@ -43,7 +43,7 @@ describe('derivePrayerStatus', () => {
     const status = derivePrayerStatus({
       prayerName: 'dhuhr',
       prayerTimes: TIMES,
-      nextPrayerTime: TIMES.asr,
+      endTime: TIMES.asr,
       isPrayed: false,
       now: hm(16, 1),
     })
@@ -54,7 +54,7 @@ describe('derivePrayerStatus', () => {
     const status = derivePrayerStatus({
       prayerName: 'dhuhr',
       prayerTimes: TIMES,
-      nextPrayerTime: TIMES.asr,
+      endTime: TIMES.asr,
       isPrayed: true,
       now: hm(2), // even "before" its own time — a logged record always wins
     })
@@ -74,6 +74,14 @@ describe('canLogPrayer', () => {
 })
 
 describe('deriveDayPrayerStatus', () => {
+  it('marks Fajr missed at sunrise, not at Dhuhr', () => {
+    const beforeSunrise = deriveDayPrayerStatus({ times: TIMES, nextDayFajr: NEXT_DAY_FAJR, loggedPrayers: new Set(), now: hm(6, 29) })
+    expect(beforeSunrise.statuses.fajr).toBe('pending')
+
+    const afterSunrise = deriveDayPrayerStatus({ times: TIMES, nextDayFajr: NEXT_DAY_FAJR, loggedPrayers: new Set(), now: hm(6, 31) })
+    expect(afterSunrise.statuses.fajr).toBe('missed')
+  })
+
   it('uses next-day Fajr as Isha\'s missed boundary', () => {
     const beforeNextFajr = new Date(2026, 0, 16, 4, 0)
     const afterNextFajr = new Date(2026, 0, 16, 5, 1)
