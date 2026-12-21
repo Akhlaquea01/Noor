@@ -6,6 +6,8 @@
     { "id": "family", "label": "Family & Provision" },
     { "id": "protection", "label": "Protection & Relief" },
     { "id": "daily-life", "label": "Daily Life" },
+    { "id": "morning-evening", "label": "Morning & Evening" },
+    { "id": "salah", "label": "Salah & Witr" },
     { "id": "death", "label": "Death & the Deceased" }
   ],
   "duas": [
@@ -306,6 +308,15 @@
       "note": "The Prophet ﷺ sent this message to his own daughter when her son was dying."
     },
     {
+      "id": "dua-20-55",
+      "categoryId": "death",
+      "title": "When Putting Soil on the Grave (3 Handfuls)",
+      "surah": 20,
+      "ayahStart": 55,
+      "ayahEnd": 55,
+      "note": "The Prophet ﷺ threw three handfuls of soil on a grave (Sunan Ibn Majah 1565). Many scholars recommend reciting one part of this verse with each handful: \"Minha khalaqnakum\" (from it We created you) with the first, \"wa fiha nu'idukum\" (and into it We will return you) with the second, and \"wa minha nukhrijukum taratan ukhra\" (and from it We will bring you out once again) with the third."
+    },
+    {
       "id": "dua-visiting-grave",
       "categoryId": "death",
       "type": "hadith",
@@ -314,6 +325,136 @@
       "arabic": "السَّلَامُ عَلَيْكُمْ أَهْلَ الدِّيَارِ مِنَ الْمُؤْمِنِينَ وَالْمُسْلِمِينَ، وَإِنَّا إِنْ شَاءَ اللَّهُ بِكُمْ لَاحِقُونَ، أَسْأَلُ اللَّهَ لَنَا وَلَكُمُ الْعَافِيَةَ",
       "transliteration": "Assalamu 'alaykum ahlad-diyari minal-mu'minina wal-muslimin, wa inna in sha'a Allahu bikum lahiqun, as'alullaha lana wa lakumul-'afiyah",
       "translation": "Salamati ho tum par, aey qabron walon, momino aur musalmano! Aur be-shak hum bhi, Allah chahe to, tumse aa milne wale hain. Main Allah se hamare aur tumhare liye aafiyat maangta hoon."
+    },
+    {
+      "id": "dua-sayyid-al-istighfar",
+      "categoryId": "forgiveness",
+      "type": "hadith",
+      "title": "Sayyid al-Istighfar (Best Way to Seek Forgiveness)",
+      "reference": "Sahih al-Bukhari 6306",
+      "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+      "transliteration": "Allahumma anta Rabbi la ilaha illa anta, khalaqtani wa ana 'abduka, wa ana 'ala 'ahdika wa wa'dika mastata'tu, a'udhu bika min sharri ma sana'tu, abu'u laka bini'matika 'alayya, wa abu'u laka bidhanbi faghfir li, fa innahu la yaghfirudh-dhunuba illa anta",
+      "translation": "Aey Allah! Tu mera Rab hai, tere siwa koi ma'bood nahin. Tu ne mujhe paida kiya aur main tera banda hoon, aur main apni taqat bhar tere ahd aur waade par qaim hoon. Main apne kiye hue kaamon ki burai se teri panah maangta hoon. Mujh par jo teri nematein hain unka iqrar karta hoon, aur apne gunah ka bhi iqrar karta hoon, pas mujhe bakhsh de, kyunki tere siwa koi gunahon ko nahin bakhshta.",
+      "note": "The Prophet ﷺ said whoever says it in the morning with firm faith and dies before evening is among the people of Jannah, and likewise if said at night and they die before morning."
+    },
+    {
+      "id": "dua-laylat-al-qadr",
+      "categoryId": "forgiveness",
+      "type": "hadith",
+      "title": "For Pardon (Laylat al-Qadr)",
+      "reference": "Jami' at-Tirmidhi 3513",
+      "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+      "transliteration": "Allahumma innaka 'afuwwun tuhibbul-'afwa fa'fu 'anni",
+      "translation": "Aey Allah! Tu bahut maaf karne wala hai, maaf karna pasand karta hai, pas mujhe maaf farma de.",
+      "note": "Taught by the Prophet ﷺ to 'A'ishah (RA) when she asked what to say if she found Laylat al-Qadr. Good to recite often in the last ten nights of Ramadan."
+    },
+    {
+      "id": "dua-steadfast-heart",
+      "categoryId": "guidance",
+      "type": "hadith",
+      "title": "For a Heart Firm on the Deen",
+      "reference": "Jami' at-Tirmidhi 2140",
+      "arabic": "يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ",
+      "transliteration": "Ya Muqallibal-qulubi thabbit qalbi 'ala dinik",
+      "translation": "Aey dilon ko pherne wale! Mere dil ko apne deen par jama de.",
+      "note": "The dua the Prophet ﷺ made most often, according to Umm Salamah (RA)."
+    },
+    {
+      "id": "dua-morning-evening-bismillah",
+      "categoryId": "morning-evening",
+      "type": "hadith",
+      "title": "Protection from All Harm (3 Times)",
+      "reference": "Sunan Abi Dawud 5088; Jami' at-Tirmidhi 3388",
+      "arabic": "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+      "transliteration": "Bismillahil-ladhi la yadurru ma'asmihi shay'un fil-ardi wa la fis-sama'i wa huwas-Sami'ul-'Alim",
+      "translation": "Allah ke naam se, jis ke naam ke saath zameen aur aasman ki koi cheez nuqsan nahin pahuncha sakti, aur woh khoob sunne wala, khoob jaanne wala hai.",
+      "note": "Say it three times in the morning and three times in the evening. The Prophet ﷺ said nothing will harm the one who says it."
+    },
+    {
+      "id": "dua-morning",
+      "categoryId": "morning-evening",
+      "type": "hadith",
+      "title": "Upon Entering the Morning",
+      "reference": "Jami' at-Tirmidhi 3391",
+      "arabic": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ",
+      "transliteration": "Allahumma bika asbahna, wa bika amsayna, wa bika nahya, wa bika namutu, wa ilaykan-nushur",
+      "translation": "Aey Allah! Teri hi madad se humne subah ki aur teri hi madad se sham ki, tere hi hukm se hum jeete hain aur tere hi hukm se marte hain, aur teri hi taraf (qabron se) uth kar jaana hai.",
+      "note": "In the evening say: \"Allahumma bika amsayna, wa bika asbahna, wa bika nahya, wa bika namutu, wa ilaykal-masir\" (and to You is the final return)."
+    },
+    {
+      "id": "dua-after-salah-salam",
+      "categoryId": "salah",
+      "type": "hadith",
+      "title": "After Every Fard Salah",
+      "reference": "Sahih Muslim 591",
+      "arabic": "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+      "transliteration": "Allahumma antas-Salamu wa minkas-salam, tabarakta ya Dhal-Jalali wal-Ikram",
+      "translation": "Aey Allah! Tu hi Salam (har aib se paak) hai aur teri hi taraf se salamati hai. Tu barkat wala hai, aey azmat aur izzat wale!",
+      "note": "The Prophet ﷺ would say \"Astaghfirullah\" three times after the salam, then this."
+    },
+    {
+      "id": "dua-after-salah-help",
+      "categoryId": "salah",
+      "type": "hadith",
+      "title": "For Help in Remembering Allah",
+      "reference": "Sunan Abi Dawud 1522",
+      "arabic": "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",
+      "transliteration": "Allahumma a'inni 'ala dhikrika wa shukrika wa husni 'ibadatik",
+      "translation": "Aey Allah! Apne zikr, apne shukr aur apni achhi tarah ibadat karne par meri madad farma.",
+      "note": "The Prophet ﷺ told Mu'adh (RA) never to leave saying it at the end of every salah."
+    },
+    {
+      "id": "dua-qunoot-hanafi",
+      "categoryId": "salah",
+      "type": "hadith",
+      "title": "Dua Qunoot (Witr, Hanafi)",
+      "reference": "Musannaf Ibn Abi Shaybah; al-Bayhaqi, as-Sunan al-Kubra (from 'Umar ibn al-Khattab RA)",
+      "arabic": "اللَّهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِي عَلَيْكَ الْخَيْرَ، وَنَشْكُرُكَ وَلَا نَكْفُرُكَ، وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ، اللَّهُمَّ إِيَّاكَ نَعْبُدُ وَلَكَ نُصَلِّي وَنَسْجُدُ، وَإِلَيْكَ نَسْعَى وَنَحْفِدُ، وَنَرْجُو رَحْمَتَكَ وَنَخْشَى عَذَابَكَ، إِنَّ عَذَابَكَ بِالْكُفَّارِ مُلْحِقٌ",
+      "transliteration": "Allahumma inna nasta'inuka wa nastaghfiruka wa nu'minu bika wa natawakkalu 'alayka wa nuthni 'alaykal-khayr, wa nashkuruka wa la nakfuruk, wa nakhla'u wa natruku man yafjuruk. Allahumma iyyaka na'budu wa laka nusalli wa nasjudu, wa ilayka nas'a wa nahfidu, wa narju rahmataka wa nakhsha 'adhabak, inna 'adhabaka bil-kuffari mulhiq",
+      "translation": "Aey Allah! Hum tujh se madad maangte hain, tujh se maafi maangte hain, tujh par iman laate hain, tujh par bharosa karte hain aur teri achhi tareef karte hain. Hum tera shukr karte hain aur teri na-shukri nahin karte, aur jo teri nafarmani kare use hum chhod dete hain aur us se alag ho jaate hain. Aey Allah! Hum teri hi ibadat karte hain, tere hi liye namaz padhte aur sajda karte hain, teri hi taraf daudte aur lapakte hain. Hum teri rehmat ki umeed rakhte hain aur tere azaab se darte hain, beshak tera azaab kafiron ko pahunchne wala hai.",
+      "note": "Hanafis recite this in the third rak'ah of Witr, after the recitation and before ruku', every night of the year."
+    },
+    {
+      "id": "dua-qunoot-shafii",
+      "categoryId": "salah",
+      "type": "hadith",
+      "title": "Dua Qunoot (Witr, Shafi'i)",
+      "reference": "Sunan Abi Dawud 1425; Jami' at-Tirmidhi 464",
+      "arabic": "اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، وَإِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+      "transliteration": "Allahummahdini fiman hadayt, wa 'afini fiman 'afayt, wa tawallani fiman tawallayt, wa barik li fima a'tayt, wa qini sharra ma qadayt, fa innaka taqdi wa la yuqda 'alayk, wa innahu la yadhillu man walayt, tabarakta Rabbana wa ta'alayt",
+      "translation": "Aey Allah! Mujhe hidayat de un logon mein jinhein tu ne hidayat di, mujhe aafiyat de un mein jinhein tu ne aafiyat di, meri sarparasti kar un mein jin ki tu ne sarparasti ki, jo tu ne mujhe diya us mein barkat de, aur jo tu ne faisla kiya us ki burai se mujhe bacha. Beshak tu hi faisla karta hai aur tere khilaf faisla nahin kiya jaata, aur jis ka tu dost ho woh zaleel nahin hota. Aey hamare Rab! Tu barkat wala aur buland hai.",
+      "note": "Taught by the Prophet ﷺ to al-Hasan ibn 'Ali (RA) for Witr. Shafi'is recite it in Witr in the second half of Ramadan, after ruku', and in Fajr."
+    },
+    {
+      "id": "dua-travel",
+      "categoryId": "daily-life",
+      "type": "hadith",
+      "title": "When Setting Out on a Journey",
+      "reference": "Sahih Muslim 1342",
+      "arabic": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ، اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا الْبِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَلِيفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ",
+      "transliteration": "Allahu Akbar, Allahu Akbar, Allahu Akbar. Subhanal-ladhi sakhkhara lana hadha wa ma kunna lahu muqrinin, wa inna ila Rabbina lamunqalibun. Allahumma inna nas'aluka fi safarina hadhal-birra wat-taqwa, wa minal-'amali ma tarda. Allahumma hawwin 'alayna safarana hadha watwi 'anna bu'dah. Allahumma antas-sahibu fis-safar, wal-khalifatu fil-ahl. Allahumma inni a'udhu bika min wa'tha'is-safar, wa ka'abatil-manzar, wa su'il-munqalabi fil-mali wal-ahl",
+      "translation": "Allah sab se bada hai (teen baar). Paak hai woh zaat jis ne is (sawari) ko hamare qaabu mein kar diya, warna hum ise qaabu mein karne wale na the, aur beshak hum apne Rab ki taraf lautne wale hain. Aey Allah! Hum apne is safar mein tujh se neki aur taqwa maangte hain, aur aisa amal jise tu pasand kare. Aey Allah! Hamara yeh safar hum par aasan kar de aur iski doori hamare liye kam kar de. Aey Allah! Safar mein tu hi saathi hai aur ghar walon ki dekh-bhaal karne wala hai. Aey Allah! Main safar ki thakan, bure manzar, aur maal aur ghar walon mein buri wapsi se teri panah maangta hoon.",
+      "note": "On returning, say the same and add: \"Ayibuna, ta'ibuna, 'abiduna, li Rabbina hamidun\" (we return, repenting, worshipping and praising our Lord)."
+    },
+    {
+      "id": "dua-visiting-sick",
+      "categoryId": "daily-life",
+      "type": "hadith",
+      "title": "When Visiting the Sick",
+      "reference": "Sahih al-Bukhari 3616",
+      "arabic": "لَا بَأْسَ، طَهُورٌ إِنْ شَاءَ اللَّهُ",
+      "transliteration": "La ba'sa, tahurun in sha'a Allah",
+      "translation": "Koi harj nahin, (yeh bimari gunahon se) paak karne wali hai, agar Allah ne chaha."
+    },
+    {
+      "id": "dua-rain",
+      "categoryId": "daily-life",
+      "type": "hadith",
+      "title": "When It Rains",
+      "reference": "Sahih al-Bukhari 1032",
+      "arabic": "اللَّهُمَّ صَيِّبًا نَافِعًا",
+      "transliteration": "Allahumma sayyiban nafi'a",
+      "translation": "Aey Allah! Ise faida dene wali barish bana de."
     }
   ]
 }
